@@ -143,7 +143,11 @@ int main() {
 
         // NOTE: integer division truncates. This is only correct if the slope
         // is always an integer. If the problem needs exact values, store the
-        // slope as a fraction (num/den) instead.
+        // slope as a fraction (num/den) instead
+
+
+        // for finding minimum , just negate the slope and c, also negate the answer like in cht
+        
         ll slope = (y2 - y) / (x2 - x);
         ll c = slope * (-x2) + y2;
         lct.add_segment(x, x2, slope, c);
