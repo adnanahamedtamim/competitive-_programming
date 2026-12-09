@@ -7,4 +7,5 @@
       tr=1;
    }
 
+// if tr==1 . no nodes are common
 a = u; b = v;  // a->b is the common path
