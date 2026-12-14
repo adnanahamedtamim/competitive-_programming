@@ -236,137 +236,17 @@ void get_vector1based(vector<ll>& v){
         cin>>v[i];
 }
 
-// /*======================
-//     BIT TRICK UTILITY
-// =======================*/
-
-// long long sum_floor_log2(long long n){
-//     long long ans=0;
-//     long long power=1;
-//     long long k=0;
-//     while((power<<1LL)<=n){
-//         ans=(ans+k%MOD*power%MOD)%MOD;
-//         power<<=1LL;
-//         k++;
-//     }
-//     long long cnt=(n-power+1)%MOD;
-//     ans=(ans+k%MOD*cnt%MOD)%MOD;
-//     return ans;
-// }
-
-// /*======================
-//     3D GEOMETRY
-// =======================*/
-
-// struct vec{
-//     ld x,y,z;
-// };
-
-// vec operator+(vec a,vec b){ return {a.x+b.x,a.y+b.y,a.z+b.z}; }
-// vec operator-(vec a,vec b){ return {a.x-b.x,a.y-b.y,a.z-b.z}; }
-// vec operator/(vec a,ld d){ return {a.x/d,a.y/d,a.z/d}; }
-// ld dot(vec a,vec b){ return a.x*b.x + a.y*b.y + a.z*b.z; }
-// ld norm(vec a){ return sqrt(dot(a,a)); }
 
 // /*======================
 //     random hash
 // =======================*/
 // // mersenne twister engine, generates a 64-bit random number
-// mt19937_64 rng(
-//     chrono::steady_clock::now().time_since_epoch().count()
-// );
- 
-// /*======================
-//     string
-// =======================*/
-// bool small(string a,string b){
-//    ll n=a.size();
-//    ll m=b.size();
-//    ll i=0; 
-//    ll j=0;
-//    while(i<n && j<m){
-//        if(a[i]<b[j]) return true;
-//        if(a[i]>b[j]) return false;
-//        i++;
-//        j++;
-//    }
-//    if(i==n && j==m) return true;
-//    if(j<m) return true;
-//    return false;
-// }
+mt19937_64 rng(
+    chrono::steady_clock::now().time_since_epoch().count());
 
 
-// struct Fraction {
-//     ll num, den;
 
-//     Fraction(ll n = 0, ll d = 1) {
-//         num = n;
-//         den = d;
-//         simplify();
-//     }
 
-//     void simplify() {
-//         if (den < 0) {
-//             num = -num;
-//             den = -den;
-//         }
-
-//         ll g = gcd(abs(num), abs(den));
-//         num /= g;
-//         den /= g;
-//     }
-
-//     Fraction operator+(const Fraction &other) const {
-//         return Fraction(
-//             num * other.den + other.num * den,
-//             den * other.den
-//         );
-//     }
-
-//     Fraction operator-(const Fraction &other) const {
-//         return Fraction(
-//             num * other.den - other.num * den,
-//             den * other.den
-//         );
-//     }
-
-//     Fraction operator*(const Fraction &other) const {
-//         return Fraction(
-//             num * other.num,
-//             den * other.den
-//         );
-//     }
-
-//     Fraction operator/(const Fraction &other) const {
-//         return Fraction(
-//             num * other.den,
-//             den * other.num
-//         );
-//     }
-// };
-
-ll func(vll& primes,ll x,ll mid){
-
-ll n=primes.size();
-ll ans1=0,ans2=0;
-for(ll i=1;i<(1LL<<(n));i++){
-      ll sign=csb(i);
-      sign=(sign%2==1 ? 1 : -1);
-      
-      ll mul=1;
-      for(ll j=0;j<n;j++){
-          if((i&(1LL<<j))>0){
-              mul*=primes[j];
-          }
-      }
-     ans1+=(sign*(x/mul));
-     ans2+=(sign*(mid/mul));
-}
-
-ll cnt=(mid-ans2)-(x-ans1);
-
-return cnt;
-}
 
 
 int main()
@@ -379,21 +259,7 @@ int main()
 
   for(ll tt=1;tt<=t;tt++){
       cout << "Case " << tt << ": ";
-      ll n;
-      cin >> n;
-      vll ara(n);
-      get_vector0based(ara);
-
-      ll ans=0;
-
-    //   for(ll i=0;i<n;i++){
-    //       cin >> ara[i];
-    //   }
-
-      for(auto it : ara){
-          ans+=it;
-      }
-      cout << ans << endl;
+     
   }
 
 
